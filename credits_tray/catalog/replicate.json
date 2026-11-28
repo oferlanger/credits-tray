@@ -1,0 +1,7 @@
+{
+  "name": "Replicate",
+  "short": "RP",
+  "kind": "link",
+  "login_url": "https://replicate.com/account/billing",
+  "notes": "No public balance reading; the row opens the usage page. Type it again in Add tools later to look for a newer API."
+}

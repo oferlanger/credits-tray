@@ -1,0 +1,8 @@
+{
+  "name": "Anthropic API",
+  "short": "AN",
+  "aliases": ["Claude API"],
+  "kind": "link",
+  "login_url": "https://console.anthropic.com/settings/billing",
+  "notes": "No public balance reading; the row opens the usage page. Type it again in Add tools later to look for a newer API."
+}

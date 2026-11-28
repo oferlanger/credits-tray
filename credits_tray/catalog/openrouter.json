@@ -1,0 +1,31 @@
+{
+  "name": "OpenRouter",
+  "short": "OR",
+  "kind": "api",
+  "fields": [
+    {
+      "key": "management_key",
+      "label": "Management API key",
+      "where": "openrouter.ai, Settings, Management Keys (a normal API key is refused here)",
+      "secret": true,
+      "env": "OPENROUTER_MANAGEMENT_KEY"
+    }
+  ],
+  "request": {
+    "method": "GET",
+    "url": "https://openrouter.ai/api/v1/credits",
+    "headers": {
+      "Authorization": "Bearer {management_key}"
+    }
+  },
+  "read": {
+    "used": "data.total_usage",
+    "total": "data.total_credits",
+    "unit": "USD",
+    "money": true,
+    "currency": "USD"
+  },
+  "login_url": "https://openrouter.ai/settings/credits",
+  "docs_url": "https://openrouter.ai/docs/api-reference/get-credits",
+  "notes": "Shows the dollars left of everything you bought."
+}

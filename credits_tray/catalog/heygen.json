@@ -1,0 +1,20 @@
+{
+  "name": "HeyGen",
+  "short": "HG",
+  "kind": "browser",
+  "request": {
+    "method": "GET",
+    "url": "https://api2.heygen.com/v1/payment/subscription"
+  },
+  "read": {
+    "remaining": "data.subscription.cycle_credits.remain",
+    "total": "data.subscription.cycle_credits.total",
+    "unit": "credits",
+    "plan": "data.subscription.tier",
+    "resets_at": "data.subscription.expired_ts",
+    "resets_at_format": "unix"
+  },
+  "login_url": "https://app.heygen.com/home",
+  "docs_url": "",
+  "notes": "Web-plan credits (monthly plus rollover) are not in HeyGen's public API, so the Chrome extension reads them from your signed-in HeyGen tab. An API key only shows the separate API wallet."
+}

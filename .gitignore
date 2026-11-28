@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+*.tmp
+services.json
+readings.json
+settings.json
+/local/
+CLAUDE.md
+data/

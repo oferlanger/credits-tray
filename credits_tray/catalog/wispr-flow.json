@@ -1,0 +1,14 @@
+{
+  "name": "Wispr Flow",
+  "short": "WF",
+  "kind": "local_file",
+  "path": "%APPDATA%/Wispr Flow/config.json",
+  "read": {
+    "used": "prefs.cache.statistics.wordsThisWeek",
+    "total_fixed": 2000,
+    "unit": "words left this week",
+    "plan": "prefs.user.subscription.plan"
+  },
+  "login_url": "https://wisprflow.ai",
+  "notes": "Read from the Wispr Flow desktop app on this PC. The free plan allows 2,000 words a week."
+}

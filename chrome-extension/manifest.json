@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Credits Tray",
+  "version": "2.0.0",
+  "description": "Reads the balance of services you choose from your own signed-in session and hands it to the Credits Tray app on this PC (127.0.0.1 only).",
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Credits Tray" },
+  "permissions": ["alarms"],
+  "host_permissions": ["http://127.0.0.1:47811/*"],
+  "optional_host_permissions": ["https://*/*"]
+}

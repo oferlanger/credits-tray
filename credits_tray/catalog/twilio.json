@@ -1,0 +1,34 @@
+{
+  "name": "Twilio",
+  "short": "TW",
+  "kind": "api",
+  "fields": [
+    {
+      "key": "account_sid",
+      "label": "Account SID",
+      "where": "console.twilio.com, Account Info on the home page",
+      "secret": false,
+      "env": "TWILIO_ACCOUNT_SID"
+    },
+    {
+      "key": "auth_token",
+      "label": "Auth Token",
+      "where": "console.twilio.com, Account Info on the home page",
+      "secret": true,
+      "env": "TWILIO_AUTH_TOKEN"
+    }
+  ],
+  "request": {
+    "method": "GET",
+    "url": "https://api.twilio.com/2010-04-01/Accounts/{account_sid}/Balance.json",
+    "basic_auth": "{account_sid}:{auth_token}"
+  },
+  "read": {
+    "remaining": "balance",
+    "money": true,
+    "currency": "currency"
+  },
+  "login_url": "https://console.twilio.com/us1/billing/manage-billing/billing-overview",
+  "docs_url": "https://www.twilio.com/docs/usage/api/account#fetch-the-balance",
+  "notes": "Shows the prepaid account balance."
+}

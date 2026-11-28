@@ -1,0 +1,12 @@
+{
+  "name": "Claude",
+  "short": "CL",
+  "aliases": [
+    "Claude Code",
+    "Claude.ai",
+    "Anthropic Claude"
+  ],
+  "kind": "link",
+  "login_url": "https://claude.ai/settings/usage",
+  "notes": "Claude's plan usage has no public reading; the row opens your usage page."
+}

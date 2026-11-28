@@ -1,0 +1,7 @@
+{
+  "name": "Suno",
+  "short": "SU",
+  "kind": "link",
+  "login_url": "https://suno.com/account",
+  "notes": "No public balance reading; the row opens the usage page. Type it again in Add tools later to look for a newer API."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Runway",
+  "short": "RW",
+  "aliases": ["RunwayML"],
+  "kind": "link",
+  "login_url": "https://app.runwayml.com",
+  "notes": "No public balance reading; the row opens the usage page. Type it again in Add tools later to look for a newer API."
+}
