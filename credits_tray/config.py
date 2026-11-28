@@ -22,7 +22,7 @@ READINGS = APP_DIR / "readings.json"
 SETTINGS = APP_DIR / "settings.json"
 LOG = APP_DIR / "credits-tray.log"
 
-_lock = threading.Lock()
+_lock = threading.RLock()  # readings are written from several reader threads
 
 
 def log(msg: str) -> None:
@@ -72,9 +72,10 @@ def load_readings() -> dict:
 
 
 def save_reading(sid: str, reading: dict) -> None:
-    data = load_readings()
-    data[sid] = {**reading, "at": int(time.time() * 1000)}
-    _write(READINGS, data)
+    with _lock:  # load and write as one step, or two readers finishing together lose one reading
+        data = load_readings()
+        data[sid] = {**reading, "at": int(time.time() * 1000)}
+        _write(READINGS, data)
 
 
 def load_settings() -> dict:
@@ -83,3 +84,11 @@ def load_settings() -> dict:
 
 def save_settings(data: dict) -> None:
     _write(SETTINGS, data)
+
+
+def use_home(path: Path) -> None:
+    """Point every file at another folder (demo mode, tests)."""
+    global APP_DIR, SERVICES, READINGS, SETTINGS, LOG
+    APP_DIR = Path(path)
+    SERVICES, READINGS, SETTINGS, LOG = (APP_DIR / n for n in ("services.json", "readings.json", "settings.json",
+                                                                 "credits-tray.log"))

@@ -1,0 +1,26 @@
+name: Add a service to the built-in list
+description: A paid tool you want Credits Tray to know without a web lookup
+labels: [service]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Service name
+      placeholder: e.g. Deepgram
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Link to its balance or usage API docs (if you know one)
+  - type: textarea
+    id: spec
+    attributes:
+      label: Spec (optional)
+      description: >
+        If the web lookup found it, paste the spec from %APPDATA%\CreditsTray\services.json for this service.
+        Remove nothing secret: keys are never in that file.
+      render: json
+  - type: markdown
+    attributes:
+      value: "Never paste an API key, token or account ID in an issue."

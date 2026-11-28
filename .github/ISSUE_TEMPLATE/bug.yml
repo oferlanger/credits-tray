@@ -1,0 +1,24 @@
+name: Something does not work
+description: A reading is wrong, the readout is hidden, the setup window fails
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and display scaling
+      placeholder: Windows 11 24H2, 150%
+  - type: textarea
+    id: log
+    attributes:
+      label: Last lines of %APPDATA%\CreditsTray\credits-tray.log
+      description: Check it first; it never contains keys, but remove anything you consider private.
+      render: text
+  - type: markdown
+    attributes:
+      value: "Never paste an API key, token or account ID in an issue."

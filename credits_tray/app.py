@@ -19,6 +19,7 @@ from .ui import Chip, Panel
 
 RECEIVER_PORT = 47811
 TICK_S = 60
+DEMO = False  # set by demo.py: sample data, no single-instance lock, no receiver
 
 
 def draw_icon(rows: list[dict]) -> Image.Image:
@@ -58,7 +59,7 @@ class App:
         self.panel = Panel(self.root, self)
         self.chip = Chip(self.root, self)
         self.icon = pystray.Icon(
-            "CreditsTray",
+            "CreditsTrayDemo" if DEMO else "CreditsTray",
             draw_icon(self.rows),
             tooltip(self.rows),
             menu=pystray.Menu(
@@ -75,12 +76,13 @@ class App:
     # ---------- loop ----------
 
     def run(self) -> None:
-        start_receiver(self)
+        if not DEMO:
+            start_receiver(self)
         self.icon.run_detached()
         self.root.after(200, self._pump)
         self.root.after(1000, self._tick)
         self.root.after(5000, promote_icon)
-        if not config.SERVICES.exists():
+        if not DEMO and not config.SERVICES.exists():
             self.root.after(1500, self.open_setup)
         self.root.mainloop()
 
@@ -270,7 +272,7 @@ def single_instance() -> bool:
 
 
 def main() -> None:
-    if not single_instance():
+    if not DEMO and not single_instance():
         # Already running: a second start opens the setup window in the running app.
         try:
             import urllib.request

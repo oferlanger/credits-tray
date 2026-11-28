@@ -1,6 +1,7 @@
 """Credits Tray.
 
   pythonw -m credits_tray            start the tray app (a second start opens "Add or edit tools")
+  python  -m credits_tray demo       see it with made-up sample balances (your own setup is not touched)
   python  -m credits_tray list       the configured tools and their last reading
   python  -m credits_tray add NAME   find a tool (catalog or web), ask for its key, test, add
   python  -m credits_tray remove ID  remove a tool and its saved key
@@ -76,7 +77,10 @@ def main(argv: list[str]) -> None:
         run()
         return
     cmd, rest = argv[0], argv[1:]
-    if cmd == "list":
+    if cmd == "demo":
+        from .demo import run
+        run()
+    elif cmd == "list":
         readings = config.load_readings()
         for s in config.load_services():
             row = readers.row_for(s, readings.get(s["id"]))
